@@ -206,8 +206,14 @@ const createDB=require("./config/db");
 createDB();
 
 app.use(express.json());      //middleware -> it is a process which is between request and respond
+// Allowed frontend origins come from FRONTEND_URL in .env (comma-separated)
+const allowedOrigins = (process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((url) => url.trim().replace(/\/$/, ""))
+    .filter(Boolean);
+
 app.use(cors({
-    origin: ['http://localhost:5173', 'https://inventory11-xi.vercel.app'],
+    origin: allowedOrigins,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
@@ -246,5 +252,5 @@ app.use((req,res,next)=>{
 // app.use("/blogs",blogsRouter)
 
 app.listen(process.env.PORT, () => {
-    console.log(`"Server running at http://localhost:3000"${process.env.PORT}`)
+    console.log(`"Server running at http://localhost:${process.env.PORT}"`)
 });

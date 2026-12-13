@@ -9,7 +9,7 @@ async function connectDB(){
         console.log("MongoDB connected✅");
     }catch(err){
         console.error("MongoDB connection error❌", err.message);
-        console.log("Server will continue running. Fix MongoDB Atlas IP whitelist to enable database features.");
+        console.log("Server will continue running. Check the MONGO_URL username/password and the Atlas IP access list.");
     }
 }
 
