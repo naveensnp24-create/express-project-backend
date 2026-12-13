@@ -251,6 +251,13 @@ app.use((req,res,next)=>{
 
 // app.use("/blogs",blogsRouter)
 
-app.listen(process.env.PORT, () => {
-    console.log(`"Server running at http://localhost:${process.env.PORT}"`)
-});
+const PORT = process.env.PORT || 3000;
+
+// On Vercel the app is exported as a handler; locally we start a server
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
